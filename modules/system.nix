@@ -90,6 +90,8 @@
   # ─── Hardware ───
   # Wooting keyboard: installs Wootility and the udev rules for device access
   hardware.wooting.enable = true;
+  # ATK mouse udev rules
+  services.udev.extraRules = ''KERNEL=="hidraw*", ATTRS{idVendor}=="373b", MODE="0660", GROUP="users"'';
 
   # ─── Audio ───
   security.rtkit.enable = true;
