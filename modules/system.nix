@@ -41,6 +41,10 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
+  # Homelab AdGuard first, public fallback while it is down
+  networking.nameservers = [ "192.168.2.24" "1.1.1.1" ];
+  networking.resolvconf.extraOptions = [ "timeout:1" ];
+
   time.timeZone = "Europe/Berlin";
 
   # English UI with German formats
