@@ -36,8 +36,8 @@
         enableDefaultConfig = false;
         settings.homelab = {
           hostname = "192.168.2.24";
-          port = 2222;
           user = "damian";
+          forwardAgent = true;
         };
       };
 
