@@ -8,6 +8,9 @@
   # JDK for java development
   programs.java.enable = true;
 
+  # Terminal file manager with previews
+  programs.yazi.enable = true;
+
   environment.systemPackages = with pkgs; [
     # Terminal and CLI
     ghostty
@@ -17,6 +20,7 @@
     eza
     bat
     amdgpu_top
+    btop-rocm
 
     # Files and media
     nautilus

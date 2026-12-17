@@ -46,6 +46,12 @@
         gitCredentialHelper.enable = true;
       };
 
+      # tldr pages, cache updates itself
+      programs.tealdeer = {
+        enable = true;
+        settings.updates.auto_update = true;
+      };
+
       home.stateVersion = "26.05";
     };
   };

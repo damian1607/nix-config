@@ -98,7 +98,19 @@
 
   # Enable fish shell
   programs.fish.enable = true;
-  programs.starship.enable = true;
+
+  # Ctrl+R history search and Ctrl+T file search via fzf
+  programs.fzf.keybindings = true;
+
+  # Nerd Font icons, desktop notification when a command runs longer than 60s
+  programs.starship = {
+    enable = true;
+    presets = [ "nerd-font-symbols" ];
+    settings.cmd_duration = {
+      min_time_to_notify = 60000;
+      show_notifications = true;
+    };
+  };
 
   # nvim as default editor (also for sudo -e)
   environment.variables.EDITOR = "nvim";
