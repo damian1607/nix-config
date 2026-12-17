@@ -10,6 +10,7 @@
 
   # NTSYNC for Proton, zenergy for CPU power in MangoHud
   boot.kernelModules = [ "ntsync" "zenergy" ];
+  boot.kernelParams = [ "nowatchdog" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.zenergy ];
 
   boot.loader.limine = {
@@ -99,6 +100,9 @@
     watchdogBlacklist.enable = true;
     coredump.enable = true;
   };
+
+  # Firmware updates for SSD, mainboard and peripherals
+  services.fwupd.enable = true;
 
   # Keep system logs small
   services.journald.settings.Journal.SystemMaxUse = "500M";

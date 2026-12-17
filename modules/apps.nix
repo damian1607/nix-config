@@ -16,6 +16,7 @@
     wl-clipboard  # clipboard access for nvim under Wayland
     eza
     bat
+    amdgpu_top
 
     # Files and media
     nautilus
