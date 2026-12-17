@@ -5,7 +5,8 @@
   programs.steam = {
     enable = true;
     gamescopeSession.enable = true;
-    extraCompatPackages = [ pkgs.proton-ge-bin ];
+    protontricks.enable = true;
+    extraCompatPackages = [ pkgs.proton-cachyos-bin ];
     package = pkgs.steam.override {
       extraEnv = {
         PROTON_ENABLE_WAYLAND = "1";
@@ -15,6 +16,20 @@
     };
   };
 
+  # sched_ext scheduler tuned for gaming latency (made for the Steam Deck)
+  services.scx-loader = {
+    enable = true;
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "Gaming";
+    };
+  };
+
+  # Same Proton-CachyOS build for Heroic
+  systemd.user.tmpfiles.rules = [
+    "L+ %h/.config/heroic/tools/proton/Proton-CachyOS - - - - ${pkgs.proton-cachyos-bin.steamcompattool}"
+  ];
+
   # German keyboard layout inside gamescope (it defaults to US)
   environment.sessionVariables.XKB_DEFAULT_LAYOUT = "de";
 
@@ -22,5 +37,7 @@
     mangohud
     prismlauncher
     heroic
+    # No idle lock while audio plays (e.g. gaming with a controller)
+    wayland-pipewire-idle-inhibit
   ];
 }

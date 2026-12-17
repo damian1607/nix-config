@@ -13,3 +13,5 @@ clipboard {
 debug {
     honor-xdg-activation-with-invalid-serial
 }
+// Keep the screen awake while audio plays
+spawn-at-startup "wayland-pipewire-idle-inhibit"

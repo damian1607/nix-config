@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # ─── Boot ───
@@ -8,8 +8,9 @@
   # Latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # NTSYNC for Proton
-  boot.kernelModules = [ "ntsync"];
+  # NTSYNC for Proton, zenergy for CPU power in MangoHud
+  boot.kernelModules = [ "ntsync" "zenergy" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.zenergy ];
 
   boot.loader.limine = {
     enable = true;
@@ -87,6 +88,17 @@
   # ─── System housekeeping ───
   zramSwap.enable = true;
   services.fstrim.enable = true;
+
+  # CachyOS system tuning
+  cachyos.settings = {
+    enable = true;
+    sysctl.enable = true;
+    thp.enable = true;
+    serviceManager.enable = true;
+    oomd.enable = true;
+    watchdogBlacklist.enable = true;
+    coredump.enable = true;
+  };
 
   # Keep system logs small
   services.journald.settings.Journal.SystemMaxUse = "500M";
