@@ -5,6 +5,7 @@ input {
             layout "de"
         }
         numlock
+        repeat-delay 250
     }
     mouse {
         accel-speed 0.0

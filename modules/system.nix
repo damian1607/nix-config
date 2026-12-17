@@ -7,16 +7,28 @@
 
   # Latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  boot.kernelParams = [ "nowatchdog" ];
   # NTSYNC for Proton, zenergy for CPU power in MangoHud
   boot.kernelModules = [ "ntsync" "zenergy" ];
-  boot.kernelParams = [ "nowatchdog" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.zenergy ];
+  # Boot splash instead of log lines
+  boot.plymouth.enable = true;
+  boot.consoleLogLevel = 3;
+  # amdgpu in initrd, so splash and console use native resolution
+  hardware.amdgpu.initrd.enable = true;
 
   boot.loader.limine = {
     enable = true;
     maxGenerations = 5;
     enableEditor = false;
+
+    # MemTest86+ as boot entry
+    additionalFiles."efi/memtest86/mt86plus.efi" = pkgs.memtest86plus.efi;
+    extraEntries = ''
+      /MemTest86+
+        protocol: efi
+        path: boot():/efi/memtest86/mt86plus.efi
+    '';
 
     # Tokyo Night
     style = {
@@ -66,6 +78,11 @@
   # Keyboard layout (niri sets its own in input.kdl)
   services.xserver.xkb.layout = "de";
   console.keyMap = "de";
+
+  # Bigger console font, set early in boot
+  console.earlySetup = true;
+  console.font = "ter-v28b";
+  console.packages = [ pkgs.terminus_font ];
 
   # ─── User ───
   # User packages live in apps.nix

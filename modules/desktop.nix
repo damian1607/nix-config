@@ -36,6 +36,9 @@ in
     # Force Electron apps to use Wayland
     NIXOS_OZONE_WL = "1";
 
+    # Slightly bolder, crisper font rendering (stem darkening)
+    FREETYPE_PROPERTIES = "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0";
+
     # Cursor for X11 apps (via xwayland-satellite), taken from home.pointerCursor in home/desktop.nix
     XCURSOR_THEME = cursor.name;
     XCURSOR_SIZE = toString cursor.size;
