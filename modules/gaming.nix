@@ -4,7 +4,6 @@
   # Steam also enables hardware.graphics (incl. 32-bit)
   programs.steam = {
     enable = true;
-    gamescopeSession.enable = true;
     protontricks.enable = true;
     extraCompatPackages = [ pkgs.proton-cachyos-bin ];
     package = pkgs.steam.override {
