@@ -119,17 +119,6 @@
   zramSwap.enable = true;
   services.fstrim.enable = true;
 
-  # CachyOS system tuning
-  cachyos.settings = {
-    enable = true;
-    sysctl.enable = true;
-    thp.enable = true;
-    serviceManager.enable = true;
-    oomd.enable = true;
-    watchdogBlacklist.enable = true;
-    coredump.enable = true;
-  };
-
   # Firmware updates for SSD, mainboard and peripherals
   services.fwupd.enable = true;
 
