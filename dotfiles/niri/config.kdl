@@ -5,7 +5,8 @@ include "modules/layout.kdl"
 include "modules/general.kdl"
 include "modules/windowrules.kdl"
 include "modules/keybinds.kdl"
-include "modules/cursor.kdl"
+// Cursor, generated from home.pointerCursor (home/desktop.nix)
+include "cursor.kdl"
 
 // Colors from Noctalia
 include optional=true "noctalia.kdl"

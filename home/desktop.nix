@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # Cursor theme in ~/.icons, incl. ~/.icons/default for X11 apps
@@ -14,6 +14,12 @@
   xdg.configFile = {
     "niri/config.kdl".source = ../dotfiles/niri/config.kdl;
     "niri/modules".source = ../dotfiles/niri/modules;
+    "niri/cursor.kdl".text = ''
+      cursor {
+          xcursor-theme "${config.home.pointerCursor.name}"
+          xcursor-size ${toString config.home.pointerCursor.size}
+      }
+    '';
     "fish/config.fish".source = ../dotfiles/fish/config.fish;
     "ghostty/config".source = ../dotfiles/ghostty/config;
     "fastfetch".source = ../dotfiles/fastfetch;
