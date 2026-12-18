@@ -9,5 +9,4 @@ output "DP-1" {
     mode "2560x1440@359.980"
     scale 1
     position x=2560 y=0
-    variable-refresh-rate
 }
