@@ -15,6 +15,9 @@
     };
   };
 
+  # gamescope for custom resolutions (launch option)
+  programs.gamescope.enable = true;
+
   # sched_ext scheduler tuned for gaming latency (made for the Steam Deck)
   services.scx-loader = {
     enable = true;
