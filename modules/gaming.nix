@@ -39,7 +39,5 @@
     mangohud
     prismlauncher
     heroic
-    # No idle lock while audio plays (e.g. gaming with a controller)
-    wayland-pipewire-idle-inhibit
   ];
 }

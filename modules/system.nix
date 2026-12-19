@@ -7,13 +7,13 @@
 
   # Latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelParams = [ "nowatchdog" ];
   # NTSYNC for Proton, zenergy for CPU power in MangoHud
   boot.kernelModules = [ "ntsync" "zenergy" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.zenergy ];
   # Boot splash instead of log lines
   boot.plymouth.enable = true;
   boot.consoleLogLevel = 3;
+  boot.kernelParams = [ "quiet" ];
   # amdgpu in initrd, so splash and console use native resolution
   hardware.amdgpu.initrd.enable = true;
 

@@ -19,11 +19,10 @@
     wl-clipboard  # clipboard access for nvim under Wayland
     eza
     bat
-    amdgpu_top
-    btop-rocm
 
     # Files and media
     nautilus
+    resources
     file-roller
     ffmpegthumbnailer
     baobab

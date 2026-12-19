@@ -23,8 +23,7 @@ in
     };
   };
 
-  # Gnome dconf and virtual filesystem
-  programs.dconf.enable = true;
+  # Gnome virtual filesystem
   services.gvfs.enable = true;
 
   services.flatpak.enable = true;
@@ -46,6 +45,7 @@ in
 
   environment.systemPackages = with pkgs; [
     xwayland-satellite
+    wayland-pipewire-idle-inhibit
     adwaita-icon-theme
   ];
 
