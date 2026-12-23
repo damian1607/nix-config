@@ -6,7 +6,10 @@
   programs.gpu-screen-recorder.ui.enable = true;
 
   # JDK for java development
-  programs.java.enable = true;
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk25;
+  };
 
   # Terminal file manager with previews
   programs.yazi.enable = true;
@@ -15,7 +18,6 @@
     # Terminal and CLI
     ghostty
     fastfetch
-    git
     wl-clipboard  # clipboard access for nvim under Wayland
     eza
     bat
