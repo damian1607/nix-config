@@ -44,7 +44,7 @@
 
   # Only for my user
   users.users."damian".packages = with pkgs; [
-    spotify
+    spotifast
     plex-desktop
   ];
 }

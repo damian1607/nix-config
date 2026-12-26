@@ -115,6 +115,9 @@
   zramSwap.enable = true;
   services.fstrim.enable = true;
 
+  # Run prebuilt Linux binaries that expect a standard dynamic linker
+  programs.nix-ld.enable = true;
+
   # Firmware updates for SSD, mainboard and peripherals
   services.fwupd.enable = true;
 
